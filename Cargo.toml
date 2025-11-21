@@ -1,0 +1,10 @@
+[package]
+name = "Assignment3PLC25WS"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[[bin]]
+name = "Assignment3PLC25WS"
+path = "src/main.rs"
