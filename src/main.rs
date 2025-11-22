@@ -9,24 +9,25 @@ mod client;
 
 
 use crate::client::parse_args;
-use crate::client::save_ppm; // приклад
+use crate::client::save_ppm;
 
 fn main() {
     let args: Vec<String> = env::args().collect();
 
     if args.len() < 3 {
         println!(
-            "Usage: julia [OPTION]...
-Generate a Julia set fractal image.
+            "USAGE: julia [OPTION]
+
 Options:
- --width=INT width of the image in pixels (required)
- --height=INT height of the image in pixels (required)
- --o=FILE filename where the image will be saved (PPM P6 format, required)
- --max-iter=INT maximum number of iterations used to determine escape (default: 300)
- --c=REAL,REAL Julia set constant c as comma-separated pair (default: -0.7,0.27015)
+ --width=INT        width of the image in pixels (required)
+ --height=INT       height of the image in pixels (required)
+ --o=FILE           filename where the image will be saved (PPM P6 format, default: julia.ppm)
+ --max-iter=INT     maximum number of iterations used to determine escape (default: 300)
+ --c=REAL,REAL      coordinates of the center point in the complex plane (default: -0.7,0.27015)
  --center=REAL,REAL coordinates of the center point in the complex plane (default: 0.0,0.0)
- --zoom=FLOAT magnification factor for the fractal view (default: 1.0)"
+ --zoom=FLOAT       magnification factor for the fractal view (default: 1.0)"
         );
+
         exit(1);
     }
 

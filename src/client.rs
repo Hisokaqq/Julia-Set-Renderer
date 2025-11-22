@@ -1,13 +1,10 @@
 use std::{fs, io};
-use std::fs::File;
 use std::io::Write;
-use crate::image::Image;
-
-// implement the parse_args() function here
-
-// client.rs
 use crate::complex::Complex;
-use crate::fractal::Fractal;
+use crate::fractal::{ Fractal };
+use crate::image::Image;
+use std::fs::File;
+
 
 pub fn parse_args(args: Vec<String>) -> Result<(Fractal, String), String> {
     let mut width: Option<usize> = None;
@@ -22,19 +19,22 @@ pub fn parse_args(args: Vec<String>) -> Result<(Fractal, String), String> {
     while i < args.len() {
         let a = &args[i];
 
-        let (key, val_opt): (&str, Option<String>) = if let Some(eq_pos) = a.find('=') {
-            (&a[..eq_pos], Some(a[eq_pos + 1..].to_string()))
-        } else {
-            (a.as_str(), None)
+        let (key, val_opt): (&str, Option<String>) = match a.find('=') {
+            Some(eq) => {
+                (&a[..eq], Some(a[eq + 1..].to_string()))
+            }
+            None => {
+                (a.as_str(), None)
+            }
         };
 
-        let mut take_val = |i_ref: &mut usize| -> Result<String, String> {
+        let take_val = |i_ref: &mut usize| -> Result<String, String> {
             if let Some(v) = val_opt.clone() {
                 Ok(v)
             } else {
                 *i_ref += 1;
                 if *i_ref >= args.len() {
-                    Ok(String::new()) 
+                    Ok(String::new())
                 } else {
                     Ok(args[*i_ref].clone())
                 }
@@ -128,12 +128,6 @@ pub fn parse_args(args: Vec<String>) -> Result<(Fractal, String), String> {
 pub fn save_ppm_p6(image: &Image, filename: &str) -> io::Result<()> {
     let mut file = File::create(filename)?;
 
-    // P6 header (binary PPM)
-    // Format:
-    // P6
-    // <width> <height>
-    // 255
-    // <newline>
     writeln!(file, "P6")?;
     writeln!(file, "{} {}", image.width, image.height)?;
     writeln!(file, "255")?;
@@ -160,7 +154,7 @@ pub fn save_ppm(image: &Image, filename: &str, format: &str) -> std::io::Result<
 
 #[allow(dead_code)]
 pub fn save_ppm_p3(image: &Image, filename: &str) -> std::io::Result<()> {
-let mut s = String::new();
+    let mut s = String::new();
     s.push_str(&format!("P3\n{} {}\n255\n", image.width, image.height));
 
     for y in 0..image.height {

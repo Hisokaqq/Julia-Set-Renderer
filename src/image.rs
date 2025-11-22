@@ -28,6 +28,3 @@ impl Image {
             .count() as u32
     }
 }
-
-
-fn main() {}
